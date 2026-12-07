@@ -11,11 +11,11 @@
 # at run time (see app/config.py). Nothing environment-specific is baked in.
 
 # ghcr.io/astral-sh/uv:0.12.5, the uv release the lockfile was produced with
-FROM ghcr.io/astral-sh/uv:0.12.5@sha256:e85be844203885286c60ffad8a858d48afb6c5a5c237ca0e67f12e74b8f174b1 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 
 # ---------------------------------------------------------------------------------------------
 # python:3.13.18-slim (Debian 13 trixie), multi-arch index digest
-FROM python:3.13.18-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS builder
+FROM python:3.13.18-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
 
 COPY --from=uv /uv /usr/local/bin/uv
 
@@ -37,7 +37,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # ---------------------------------------------------------------------------------------------
 # Same base as the builder, so the venv's interpreter path and ABI match exactly.
-FROM python:3.13.18-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS runtime
+FROM python:3.13.18-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS runtime
 
 # 1. Take the Debian security fix for zlib1g (CVE-2026-76844, CVE-2026-85091, both HIGH and
 #    fixed in deb13u1) that the pinned base digest does not ship yet. Unpinned on purpose: Debian
